@@ -1,0 +1,192 @@
+# collapsible-code-block.tsx
+
+## File Metadata
+- **Type**: Text file
+- **Path**: `apps/web/client/src/app/project/[id]/_components/right-panel/chat-tab/code-display/collapsible-code-block.tsx`
+- **Extension**: .tsx
+- **Size**: 6,288 characters, 355 words, 132 lines
+- **Language**: typescript
+
+## Original Source
+
+```typescript
+import { useEditorEngine } from '@/components/store/editor';
+import { CodeBlock } from '@onlook/ui/ai-elements';
+import { Button } from '@onlook/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@onlook/ui/collapsible';
+import { Icons } from '@onlook/ui/icons';
+import { cn, getTruncatedFileName } from '@onlook/ui/utils';
+import { AnimatePresence, motion } from 'motion/react';
+import { observer } from 'mobx-react-lite';
+import { memo, useState } from 'react';
+
+interface CollapsibleCodeBlockProps {
+    path: string;
+    content: string;
+    messageId: string;
+    applied: boolean;
+    isStream?: boolean;
+    branchId?: string;
+}
+
+const CollapsibleCodeBlockComponent = ({
+    path,
+    content,
+    isStream,
+    branchId,
+}: CollapsibleCodeBlockProps) => {
+    const editorEngine = useEditorEngine();
+    const [isOpen, setIsOpen] = useState(false);
+    const [copied, setCopied] = useState(false);
+
+    const copyToClipboard = () => {
+        navigator.clipboard.writeText(content);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+    };
+
+    const getAnimation = () => {
+        return isOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 };
+    };
+
+    const branch = branchId
+        ? editorEngine.branches.allBranches.find(b => b.id === branchId)
+        : editorEngine.branches.activeBranch;
+
+    return (
+        <div className="group relative my-3">
+            <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+                <div
+                    className={cn(
+                        'border rounded-lg bg-background-primary relative',
+                        !isOpen && 'group-hover:bg-background-secondary',
+                    )}
+                >
+                    <div
+                        className={cn(
+                            'flex items-center justify-between text-foreground-secondary',
+                            !isOpen && 'group-hover:text-foreground-primary',
+                        )}
+                    >
+                        <CollapsibleTrigger asChild>
+                            <div className="flex-1 flex items-center gap-2 cursor-pointer pl-3 py-2">
+                                {isStream ? (
+                                    <Icons.LoadingSpinner className="h-4 w-4 animate-spin" />
+                                ) : (
+                                    <Icons.ChevronDown
+                                        className={cn(
+                                            'h-4 w-4 transition-transform duration-200',
+                                            isOpen && 'rotate-180',
+                                        )}
+                                    />
+                                )}
+                                <div
+                                    className={cn(
+                                        'text-small pointer-events-none select-none flex items-center min-w-0 overflow-hidden',
+                                        isStream && 'text-shimmer',
+                                    )}
+                                >
+                                    <span className="truncate flex-1 min-w-0">{getTruncatedFileName(path)}</span>
+                                    {branch && (
+                                        <span className="text-foreground-tertiary group-hover:text-foreground-secondary text-mini ml-0.5 flex-shrink-0 truncate max-w-24">
+                                            {' • '}{branch.name}
+                                        </span>
+                                    )}
+                                </div>
+                            </div>
+                        </CollapsibleTrigger>
+                    </div>
+                    <CollapsibleContent forceMount>
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key="content"
+                                initial={getAnimation()}
+                                animate={getAnimation()}
+                                transition={{ duration: 0.2, ease: 'easeInOut' }}
+                                style={{ overflow: 'hidden' }}
+                            >
+                                {/* Only render this content when open to avoid rendering the expensive code block. */}
+                                {isOpen && (
+                                    <div className="border-t">
+                                        <CodeBlock code={content} language="jsx" isStreaming={isStream} className="text-xs overflow-x-auto" />
+                                        <div className="flex justify-end gap-1.5 p-1 border-t">
+                                            <Button
+                                                size="sm"
+                                                variant="ghost"
+                                                className="h-7 px-2 text-foreground-secondary hover:text-foreground font-sans select-none"
+                                                onClick={copyToClipboard}
+                                            >
+                                                {copied ? (
+                                                    <>
+                                                        <Icons.Check className="h-4 w-4 mr-2" />
+                                                        Copied
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <Icons.Copy className="h-4 w-4 mr-2" />
+                                                        Copy
+                                                    </>
+                                                )}
+                                            </Button>
+                                        </div>
+                                    </div>
+                                )}
+                            </motion.div>
+                        </AnimatePresence>
+                    </CollapsibleContent>
+                </div>
+            </Collapsible>
+        </div >
+    );
+};
+
+export const CollapsibleCodeBlock = memo(observer(CollapsibleCodeBlockComponent));
+
+```
+
+## High-Level Overview
+
+This file is located at `apps/web/client/src/app/project/[id]/_components/right-panel/chat-tab/code-display/collapsible-code-block.tsx` in the repository structure.
+
+This is a source code file in the main application.
+
+## Detailed Walkthrough
+
+### Functions/Methods
+
+- `CollapsibleCodeBlockComponent`
+- `copyToClipboard`
+- `getAnimation`
+
+### Dependencies/Imports
+
+- `@/components/store/editor`
+- `@onlook/ui/ai-elements`
+- `@onlook/ui/button`
+- `@onlook/ui/collapsible`
+- `@onlook/ui/icons`
+- `@onlook/ui/utils`
+- `motion/react`
+- `mobx-react-lite`
+- `react`
+
+## Usage Examples
+
+See the source code above for implementation details.
+
+## Performance & Security Notes
+
+- Review this file for any security-sensitive operations
+- Check for proper input validation and error handling
+- Ensure no hardcoded credentials or secrets
+
+## Related Files
+
+This file may interact with other files in the repository. See folder documentation for context.
+
+## Tests
+
+Check for corresponding test files in test directories.
+
+---
+*Documentation generated by Repo Book Generator v1.0.0*

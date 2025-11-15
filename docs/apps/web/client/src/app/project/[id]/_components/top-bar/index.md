@@ -1,0 +1,20 @@
+# Index: apps/web/client/src/app/project/[id]/_components/top-bar
+
+## Location
+`apps/web/client/src/app/project/[id]/_components/top-bar`
+
+## Contents
+
+### Subdirectories
+
+- [publish/](./publish/index.md)
+
+### Files
+
+- [branch.tsx](./branch.tsx_docs.md)
+- [index.tsx](./index.tsx_docs.md)
+- [mode-toggle.tsx](./mode-toggle.tsx_docs.md)
+- [new-project-menu.tsx](./new-project-menu.tsx_docs.md)
+- [project-breadcrumb.tsx](./project-breadcrumb.tsx_docs.md)
+- [recent-projects.tsx](./recent-projects.tsx_docs.md)
+

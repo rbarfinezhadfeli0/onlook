@@ -1,0 +1,15 @@
+# Documentation: apps/web/client/src/components/store/editor/screenshot
+
+## Purpose
+
+This folder is part of the repository structure at `apps/web/client/src/components/store/editor/screenshot`.
+
+## Contents
+
+This folder contains 1 file(s).
+
+## Concepts and Flows
+
+## File Overview
+
+- **index.tsx**: See [documentation](./index.tsx_docs.md)
