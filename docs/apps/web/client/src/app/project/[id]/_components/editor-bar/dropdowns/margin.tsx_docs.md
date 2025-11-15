@@ -1,0 +1,119 @@
+# Documentation: margin.tsx
+
+## File Metadata
+- **Path**: `apps/web/client/src/app/project/[id]/_components/editor-bar/dropdowns/margin.tsx`
+- **Type**: TypeScript
+- **Size**: 7972 bytes
+- **Lines**: 212
+
+## Source Preview
+
+```tsx
+'use client';
+
+import { useEditorEngine } from "@/components/store/editor";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuTrigger,
+} from "@onlook/ui/dropdown-menu";
+import { Icons } from "@onlook/ui/icons";
+import { observer } from "mobx-react-lite";
+import { useMemo, useState } from "react";
+import { useBoxControl } from "../hooks/use-box-control";
+import { useDropdownControl } from "../hooks/use-dropdown-manager";
+import { HoverOnlyTooltip } from "../hover-tooltip";
+import { InputRange } from "../inputs/input-range";
+import { SpacingInputs } from "../inputs/spacing-inputs";
+import { ToolbarButton } from "../toolbar-button";
+
+
+export enum MarginTab {
+    ALL = "all",
+    INDIVIDUAL = "individual"
+}
+
+export enum MarginSide {
+    TOP = 'top',
+    RIGHT = 'right',
+    BOTTOM = 'bottom',
+    LEFT = 'left',
+    AUTO = 'auto',
+}
+
+const SIDE_ORDER = ['top', 'right', 'bottom', 'left'] as const; // !!!! DO NOT CHANGE THE ORDER !!!!
+
+const MARGIN_ICON_MAP: Record<string, typeof Icons.MarginEmpty> = {
+    'TRBL': Icons.MarginFull,
+    'TRB': Icons.MarginTRB,
+    'TRL': Icons.MarginTRL,
+    'TBL': Icons.MarginBLT,
+    'RBL': Icons.MarginRBL,
+    'TR': Icons.MarginTR,
+    'TB': Icons.MarginTB,
+    'TL': Icons.MarginTL,
+    'RB': Icons.MarginRB,
+    'RL': Icons.MarginRL,
+    'BL': Icons.MarginBL,
+    'T': Icons.MarginT,
+    'R': Icons.MarginR,
+    'B': Icons.MarginB,
+    'L': Icons.MarginL,
+};
+
+export const Margin = observer(() => {
+    const { boxState, handleBoxChange, handleUnitChange, handleIndividualChange } = useBoxControl('margin');
+    const editorEngine = useEditorEngine();
+
+    const { isOpen, onOpenChange } = useDropdownControl({
+        id: 'margin-dropdown'
+    });
+
+
+    const areAllMarginsEqual = useMemo((): boolean => {
+        const margins = {
+            top: boxState.marginTop.num ?? 0,
+            right: boxState.marginRight.num ?? 0,
+            bottom: boxState.marginBottom.num ?? 0,
+            left: boxState.marginLeft.num ?? 0,
+        };
+
+        const values = Object.values(margins);
+
+        return values.every(val => val === values[0]);
+    }, [boxState.marginTop.num, boxState.marginRight.num, boxState.marginBottom.num, boxState.marginLeft.num]);
+
+    const [activeTab, setActiveTab] = useState<MarginTab>(areAllMarginsEqual ? MarginTab.ALL : MarginTab.INDIVIDUAL);
+
+    const getMarginIcon = () => {
+        const margins = {
+            top: boxState.marginTop.num ?? 0,
+            right: boxState.marginRight.num ?? 0,
+            bottom: boxState.marginBottom.num ?? 0,
+            left: boxState.marginLeft.num ?? 0,
+        };
+
+        const values = Object.values(margins);
+        const nonZeroValues = values.filter(val => val > 0);
+
+        if (nonZeroValues.length === 0) {
+            return Icons.MarginEmpty;
+        }
+
+        const allSame = nonZeroValues.length === 4 &&
+            nonZeroValues.every(val => val === nonZeroValues[0]);
+        if (allSame) {
+            return Icons.MarginFull;
+        }
+
+        // Create a pattern string for active sides in consistent order (T-R-B-L)
+        const activeSides = SIDE_ORDER
+            .filter(side => margins[side] > 0)
+```
+
+## Overview
+
+File located at `apps/web/client/src/app/project/[id]/_components/editor-bar/dropdowns/margin.tsx` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

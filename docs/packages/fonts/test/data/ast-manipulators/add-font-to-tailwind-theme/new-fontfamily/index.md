@@ -1,0 +1,18 @@
+# Index: packages/fonts/test/data/ast-manipulators/add-font-to-tailwind-theme/new-fontfamily
+
+## Directory Information
+- **Location**: `packages/fonts/test/data/ast-manipulators/add-font-to-tailwind-theme/new-fontfamily`
+- **Files**: 3
+- **Subdirectories**: 0
+
+## Files in This Directory
+
+- [`config.json`](./config.json_docs.md)
+- [`expected.tsx`](./expected.tsx_docs.md)
+- [`input.tsx`](./input.tsx_docs.md)
+
+## Subdirectories
+
+
+---
+**Generated**: 2025-11-15

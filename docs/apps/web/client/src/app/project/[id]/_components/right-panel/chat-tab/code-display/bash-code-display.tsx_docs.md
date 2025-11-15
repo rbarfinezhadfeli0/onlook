@@ -1,0 +1,119 @@
+# Documentation: bash-code-display.tsx
+
+## File Metadata
+- **Path**: `apps/web/client/src/app/project/[id]/_components/right-panel/chat-tab/code-display/bash-code-display.tsx`
+- **Type**: TypeScript
+- **Size**: 6496 bytes
+- **Lines**: 151
+
+## Source Preview
+
+```tsx
+import { useEditorEngine } from '@/components/store/editor';
+import { Button } from '@onlook/ui/button';
+import { Icons } from '@onlook/ui/icons';
+import { observer } from 'mobx-react-lite';
+import { useState } from 'react';
+import stripAnsi from 'strip-ansi';
+
+const formatCommandOutput = (output: string | null) => {
+    if (output === null) {
+        return null;
+    }
+    const lines = output.split('\n');
+
+    return lines.map((line, index) => {
+        // Handle ANSI color codes and special characters
+        const cleanLine = stripAnsi(line);
+
+        // Add appropriate styling based on line content
+        if (cleanLine.includes('installed')) {
+            return (
+                <div key={index} className="text-green-400 flex items-center gap-2">
+                    <Icons.Check className="h-4 w-4" />
+                    <span>{cleanLine}</span>
+                </div>
+            );
+        }
+
+        if (cleanLine.includes('error') || cleanLine.includes('Error')) {
+            return (
+                <div key={index} className="text-red-400 flex items-center gap-2">
+                    <Icons.CrossCircled className="h-4 w-4" />
+                    <span>{cleanLine}</span>
+                </div>
+            );
+        }
+
+        if (cleanLine.includes('warning') || cleanLine.includes('Warning')) {
+            return (
+                <div key={index} className="text-yellow-400 flex items-center gap-2">
+                    <Icons.ExclamationTriangle className="h-4 w-4" />
+                    <span>{cleanLine}</span>
+                </div>
+            );
+        }
+
+        if (cleanLine.includes('$')) {
+            return (
+                <div key={index} className="text-blue-400 flex items-center gap-2">
+                    <Icons.Terminal className="h-4 w-4" />
+                    <span>{cleanLine}</span>
+                </div>
+            );
+        }
+
+        // Default styling for other lines
+        return <div key={index} className="text-foreground-secondary">{cleanLine}</div>;
+    });
+};
+
+export const BashCodeDisplay = observer(
+    ({ content, defaultStdOut, defaultStdErr, isStream }: { content: string; defaultStdOut: string | null; defaultStdErr: string | null; isStream: boolean }) => {
+        const editorEngine = useEditorEngine();
+        const [running, setRunning] = useState(false);
+        const [stdOut, setStdOut] = useState<string | null>(defaultStdOut);
+        const [stdErr, setStdErr] = useState<string | null>(defaultStdErr);
+
+        const runCommand = async () => {
+            setRunning(true);
+            setStdOut(null);
+            setStdErr(null);
+
+            try {
+                const result = await editorEngine.activeSandbox.session.runCommand(content, setStdOut);
+
+                if (!result) {
+                    setStdErr('Failed to execute command: No session available');
+                    return;
+                }
+
+                if (!result.success) {
+                    setStdErr(result.error || 'Failed to execute command');
+                } else {
+                    setStdOut(result.output || '');
+                }
+            } catch (error) {
+                setStdErr(error instanceof Error ? error.message : 'An unexpected error occurred');
+            } finally {
+                setRunning(false);
+            }
+        };
+
+        return (
+            <div className="flex flex-col border rounded-lg bg-background w-full text-foreground">
+                <div className="flex flex-col w-full h-full">
+                    <div className="relative flex p-4 text-xs w-full overflow-auto bg-background-secondary">
+                        <code className="whitespace-pre">
+                            <span className="text-foreground-secondary select-none mr-2">$</span>
+                            {content}</code>
+                    </div>
+                    {(stdOut !== null || stdErr !== null) && (
+```
+
+## Overview
+
+File located at `apps/web/client/src/app/project/[id]/_components/right-panel/chat-tab/code-display/bash-code-display.tsx` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

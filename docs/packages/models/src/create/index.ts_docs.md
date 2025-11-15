@@ -1,0 +1,54 @@
+# Documentation: index.ts
+
+## File Metadata
+- **Path**: `packages/models/src/create/index.ts`
+- **Type**: TypeScript
+- **Size**: 858 bytes
+- **Lines**: 35
+
+## Source Preview
+
+```ts
+export enum CreateStage {
+    CLONING = 'cloning',
+    GIT_INIT = 'git_init',
+    INSTALLING = 'installing',
+    COMPLETE = 'complete',
+    ERROR = 'error',
+}
+
+export enum VerifyStage {
+    CHECKING = 'checking',
+    NOT_INSTALLED = 'not_installed',
+    INSTALLED = 'installed',
+    ERROR = 'error',
+}
+
+export enum SetupStage {
+    INSTALLING = 'installing',
+    CONFIGURING = 'configuring',
+    COMPLETE = 'complete',
+    ERROR = 'error',
+}
+
+export interface CreateProjectResponse {
+    success: boolean;
+    error?: string;
+    response?: {
+        projectPath: string;
+        content: string;
+    };
+    cancelled?: boolean;
+}
+
+export type CreateCallback = (stage: CreateStage, message: string) => void;
+export type VerifyCallback = (stage: VerifyStage, message: string) => void;
+export type SetupCallback = (stage: SetupStage, message: string) => void;
+```
+
+## Overview
+
+File located at `packages/models/src/create/index.ts` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

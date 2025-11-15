@@ -1,0 +1,8 @@
+# Keywords Index: multiple-formats
+
+## Path: `packages/fonts/test/data/create-font-src-objects/multiple-formats`
+
+Merged keywords from all files in this directory and subdirectories.
+
+---
+**Generated**: 2025-11-15

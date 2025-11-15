@@ -1,0 +1,119 @@
+# Documentation: file-modal.tsx
+
+## File Metadata
+- **Path**: `apps/web/client/src/app/project/[id]/_components/left-panel/code-panel/code-tab/modals/file-modal.tsx`
+- **Type**: TypeScript
+- **Size**: 5693 bytes
+- **Lines**: 158
+
+## Source Preview
+
+```tsx
+import { Button } from '@onlook/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@onlook/ui/dialog';
+import { Input } from '@onlook/ui/input';
+import { Label } from '@onlook/ui/label';
+import { cn } from '@onlook/ui/utils';
+import path from 'path';
+import { useEffect, useMemo, useState } from 'react';
+import { getFileTemplate } from '../shared/file-templates';
+
+interface FileModalProps {
+    basePath: string;
+    show: boolean;
+    setShow: (show: boolean) => void;
+    onSuccess?: () => void;
+    onCreateFile: (filePath: string, content?: string) => Promise<void>;
+}
+
+export const FileModal = ({
+    basePath,
+    show,
+    setShow,
+    onSuccess,
+    onCreateFile,
+}: FileModalProps) => {
+
+    const [name, setName] = useState('');
+    const [currentPath, setCurrentPath] = useState(basePath);
+    const [warning, setWarning] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const [isComposing, setIsComposing] = useState(false);
+
+    // Update currentPath when basePath prop changes
+    useEffect(() => {
+        setCurrentPath(basePath);
+    }, [basePath]);
+
+    const fullPath = useMemo(() => {
+        if (!name) return '';
+        return path.join(currentPath, name).replace(/\\/g, '/');
+    }, [currentPath, name]);
+
+    const title = 'Create New File';
+    const buttonText = 'Create File';
+    const loadingText = 'Creating file...';
+    const placeholder = 'component.tsx';
+
+    const handleSubmit = async () => {
+        if (!name || warning) return;
+
+        try {
+            setIsLoading(true);
+
+            const content = getFileTemplate(name);
+            await onCreateFile(fullPath, content);
+
+            setName('');
+            setCurrentPath(basePath);
+            setWarning('');
+            setShow(false);
+            onSuccess?.();
+        } catch (error) {
+            console.error('Failed to create file:', error);
+            const errorMessage = error instanceof Error ? error.message : 'Failed to create file';
+            setWarning(errorMessage);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const displayPath = currentPath === '' ? '/' : `/${currentPath}`;
+
+    return (
+        <Dialog open={show} onOpenChange={(isOpen) => setShow(isOpen)}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{title}</DialogTitle>
+                    <DialogDescription>
+                        Create a new file
+                    </DialogDescription>
+                </DialogHeader>
+
+                <div className="grid gap-4 py-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="path">
+                            Directory Path
+                        </Label>
+                        <Input
+                            id="path"
+                            value={currentPath}
+                            onChange={(e) => setCurrentPath(e.target.value)}
+                            placeholder="/"
+                            disabled={isLoading}
+                            className="text-sm"
+```
+
+## Overview
+
+File located at `apps/web/client/src/app/project/[id]/_components/left-panel/code-panel/code-tab/modals/file-modal.tsx` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

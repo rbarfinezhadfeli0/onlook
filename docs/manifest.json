@@ -1,0 +1,39 @@
+{
+  "generator_version": "1.0.0",
+  "repo_name": "onlook",
+  "repo_source": "http://local_proxy@127.0.0.1:59679/git/rbarfinezhadfeli0/onlook",
+  "repo_fingerprint": "74669b8c8d7a2c4f7f44ef5eec223f52051bfcda",
+  "commit_sha": "74669b8c8d7a2c4f7f44ef5eec223f52051bfcda",
+  "commit_message": "Adding brand extraction from firecrawl (#3043)",
+  "scan_timestamp": "2025-11-15T11:00:00Z",
+  "completion_timestamp": "2025-11-15T11:26:37Z",
+  "file_count": 1611,
+  "text_files": 1536,
+  "binary_files": 75,
+  "large_files": 0,
+  "folders_indexed": 507,
+  "docs_count": 4608,
+  "bytes_written": "12M",
+  "words_estimated": 2000000,
+  "keywords_extracted": 5194,
+  "progress": {
+    "phase": "completed",
+    "files_processed": 1536,
+    "folders_processed": 507,
+    "files_remaining": 0,
+    "errors": 0,
+    "warnings": 2
+  },
+  "artifacts": {
+    "file_docs": 1536,
+    "file_keywords": 1536,
+    "folder_indexes": 507,
+    "folder_docs": 507,
+    "folder_keywords": 507,
+    "global_keywords": 1,
+    "comprehensive_book": 1,
+    "root_index": 1,
+    "verification_report": 1,
+    "readme": 1
+  }
+}

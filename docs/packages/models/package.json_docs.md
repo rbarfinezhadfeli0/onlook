@@ -1,0 +1,62 @@
+# Documentation: package.json
+
+## File Metadata
+- **Path**: `packages/models/package.json`
+- **Type**: JSON
+- **Size**: 1097 bytes
+- **Lines**: 42
+
+## Source Preview
+
+```json
+{
+    "name": "@onlook/models",
+    "description": "Common models shared between onlook packages",
+    "version": "0.0.0",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/onlook-dev/onlook.git"
+    },
+    "type": "module",
+    "module": "src/index.ts",
+    "main": "dist/index.js",
+    "scripts": {
+        "build": "bun build src/index.ts --outfile=dist/index.js",
+        "clean": "rm -rf node_modules",
+        "lint": "eslint . --max-warnings 0",
+        "format": "eslint --fix .",
+        "typecheck": "tsc --noEmit"
+    },
+    "keywords": [
+        "onlook",
+        "models"
+    ],
+    "author": {
+        "name": "Onlook",
+        "email": "contact@onlook.com"
+    },
+    "license": "Apache-2.0",
+    "homepage": "https://onlook.com",
+    "exports": {
+        ".": "./src/index.ts",
+        "./*": "./src/*/index.ts"
+    },
+    "devDependencies": {
+        "@onlook/eslint": "*",
+        "@onlook/typescript": "*",
+        "ai": "5.0.60",
+        "eslint": "^9.0.0",
+        "typescript": "^5.5.4"
+    },
+    "dependencies": {
+        "zod": "^4.1.3"
+    }
+}
+```
+
+## Overview
+
+File located at `packages/models/package.json` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

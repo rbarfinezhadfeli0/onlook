@@ -1,0 +1,41 @@
+# Documentation: package.json
+
+## File Metadata
+- **Path**: `apps/backend/package.json`
+- **Type**: JSON
+- **Size**: 664 bytes
+- **Lines**: 22
+
+## Source Preview
+
+```json
+{
+    "name": "@onlook/backend",
+    "private": true,
+    "scripts": {
+        "start": "supabase start",
+        "stop": "supabase stop",
+        "push": "supabase db push",
+        "reset": "supabase db reset",
+        "db:gen": "supabase gen types --lang=typescript --local --schema public > ../../packages/supabase/src/types/db.ts",
+        "test": "cd supabase/functions/api && deno test",
+        "status": "supabase status -o json"
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "@onlook/typescript": "*",
+        "@types/bun": "latest",
+        "supabase": "^2.45.5"
+    },
+    "peerDependencies": {
+        "typescript": "^5.0.0"
+    }
+}
+```
+
+## Overview
+
+File located at `apps/backend/package.json` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

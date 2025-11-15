@@ -1,0 +1,58 @@
+# Documentation: package.json
+
+## File Metadata
+- **Path**: `packages/penpal/package.json`
+- **Type**: JSON
+- **Size**: 1020 bytes
+- **Lines**: 39
+
+## Source Preview
+
+```json
+{
+    "name": "@onlook/penpal",
+    "description": "A utility library to facilitates rpc-style calls with penpal between preload and iframe",
+    "main": "./src/index.ts",
+    "type": "module",
+    "module": "src/index.ts",
+    "types": "src/index.ts",
+    "version": "0.0.0",
+    "private": true,
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/onlook-dev/onlook.git"
+    },
+    "scripts": {
+        "clean": "rm -rf node_modules",
+        "lint": "eslint . --max-warnings 0",
+        "format": "eslint --fix .",
+        "typecheck": "tsc --noEmit"
+    },
+    "keywords": [
+        "onlook",
+        "penpal",
+        "preload",
+        "iframe"
+    ],
+    "author": {
+        "name": "Onlook",
+        "email": "contact@onlook.com"
+    },
+    "license": "Apache-2.0",
+    "homepage": "https://onlook.com",
+    "devDependencies": {
+        "@onlook/eslint": "*",
+        "@onlook/typescript": "*",
+        "eslint": "^9.0.0",
+        "typescript": "^5.5.4"
+    },
+    "dependencies": {}
+}
+```
+
+## Overview
+
+File located at `packages/penpal/package.json` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

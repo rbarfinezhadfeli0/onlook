@@ -1,0 +1,119 @@
+# Documentation: reasoning.tsx
+
+## File Metadata
+- **Path**: `packages/ui/src/components/ai-elements/reasoning.tsx`
+- **Type**: TypeScript
+- **Size**: 5518 bytes
+- **Lines**: 165
+
+## Source Preview
+
+```tsx
+'use client';
+
+import { useControllableState } from '@radix-ui/react-use-controllable-state';
+import { BrainIcon, ChevronDownIcon } from 'lucide-react';
+import type { ComponentProps } from 'react';
+import { createContext, memo, useContext, useEffect, useState } from 'react';
+import { cn } from '../../utils';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../collapsible';
+import { Response } from './response';
+
+type ReasoningContextValue = {
+    isStreaming: boolean;
+    isOpen: boolean;
+    setIsOpen: (open: boolean) => void;
+    duration: number;
+};
+
+const ReasoningContext = createContext<ReasoningContextValue | null>(null);
+
+const useReasoning = () => {
+    const context = useContext(ReasoningContext);
+    if (!context) {
+        throw new Error('Reasoning components must be used within Reasoning');
+    }
+    return context;
+};
+
+export type ReasoningProps = ComponentProps<typeof Collapsible> & {
+    isStreaming?: boolean;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    duration?: number;
+};
+
+const AUTO_CLOSE_DELAY = 1000;
+const MS_IN_S = 1000;
+
+export const Reasoning = memo(
+    ({
+        className,
+        isStreaming = false,
+        open,
+        defaultOpen = true,
+        onOpenChange,
+        duration: durationProp,
+        children,
+        ...props
+    }: ReasoningProps) => {
+        const [isOpen, setIsOpen] = useControllableState({
+            prop: open,
+            defaultProp: defaultOpen,
+            onChange: onOpenChange,
+        });
+        const [duration, setDuration] = useControllableState({
+            prop: durationProp,
+            defaultProp: 0,
+        });
+
+        const [hasAutoClosed, setHasAutoClosed] = useState(false);
+        const [startTime, setStartTime] = useState<number | null>(null);
+
+        // Track duration when streaming starts and ends
+        useEffect(() => {
+            if (isStreaming) {
+                if (startTime === null) {
+                    setStartTime(Date.now());
+                }
+            } else if (startTime !== null) {
+                setDuration(Math.ceil((Date.now() - startTime) / MS_IN_S));
+                setStartTime(null);
+            }
+        }, [isStreaming, startTime, setDuration]);
+
+        // Auto-open when streaming starts, auto-close when streaming ends (once only)
+        useEffect(() => {
+            if (defaultOpen && !isStreaming && isOpen && !hasAutoClosed) {
+                // Add a small delay before closing to allow user to see the content
+                const timer = setTimeout(() => {
+                    setIsOpen(false);
+                    setHasAutoClosed(true);
+                }, AUTO_CLOSE_DELAY);
+
+                return () => clearTimeout(timer);
+            }
+        }, [isStreaming, isOpen, defaultOpen, setIsOpen, hasAutoClosed]);
+
+        const handleOpenChange = (newOpen: boolean) => {
+            setIsOpen(newOpen);
+        };
+
+        return (
+            <ReasoningContext.Provider value={{ isStreaming, isOpen, setIsOpen, duration }}>
+                <Collapsible
+                    className={cn('not-prose mb-4', className)}
+                    onOpenChange={handleOpenChange}
+                    open={isOpen}
+                    {...props}
+                >
+                    {children}
+```
+
+## Overview
+
+File located at `packages/ui/src/components/ai-elements/reasoning.tsx` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

@@ -1,0 +1,119 @@
+# Documentation: client.ts
+
+## File Metadata
+- **Path**: `packages/ai/src/apply/client.ts`
+- **Type**: TypeScript
+- **Size**: 4164 bytes
+- **Lines**: 135
+
+## Source Preview
+
+```ts
+import OpenAI from 'openai';
+
+export interface ApplyCodeChangeMetadata {
+    userId?: string;
+    projectId?: string;
+    conversationId?: string;
+}
+
+const createPrompt = (originalCode: string, updateSnippet: string, instruction: string) =>
+    `<instruction>${instruction}</instruction>\n<code>${originalCode}</code>\n<update>${updateSnippet}</update>`;
+
+export enum FastApplyProvider {
+    MORPH = 'morph',
+    RELACE = 'relace',
+}
+
+export async function applyCodeChangeWithMorph(
+    originalCode: string,
+    updateSnippet: string,
+    instruction: string,
+): Promise<string | null> {
+    const apiKey = process.env.MORPH_API_KEY;
+    if (!apiKey) {
+        throw new Error('MORPH_API_KEY is not set');
+    }
+    const client = new OpenAI({
+        apiKey,
+        baseURL: 'https://api.morphllm.com/v1',
+    });
+
+    const response = await client.chat.completions.create({
+        model: 'morph-v3-large',
+        messages: [
+            {
+                role: 'user',
+                content: createPrompt(originalCode, updateSnippet, instruction),
+            },
+        ],
+    });
+    return response.choices[0]?.message.content || null;
+}
+
+export async function applyCodeChangeWithRelace(
+    originalCode: string,
+    updateSnippet: string,
+    instruction: string,
+    metadata?: ApplyCodeChangeMetadata,
+): Promise<string | null> {
+    const apiKey = process.env.RELACE_API_KEY;
+    if (!apiKey) {
+        throw new Error('RELACE_API_KEY is not set');
+    }
+    const url = 'https://instantapply.endpoint.relace.run/v1/code/apply';
+    const headers = {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+    };
+
+    const data = {
+        initialCode: originalCode,
+        editSnippet: updateSnippet,
+        instructions: instruction,
+        relaceMetadata: metadata
+            ? {
+                  onlookUserId: metadata.userId,
+                  onlookProjectId: metadata.projectId,
+                  onlookConversationId: metadata.conversationId,
+              }
+            : undefined,
+    };
+
+    const response = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(data),
+    });
+    if (!response.ok) {
+        throw new Error(`Failed to apply code change: ${response.status}`);
+    }
+    const result = await response.json();
+    return result.mergedCode;
+}
+
+export async function applyCodeChange(
+    originalCode: string,
+    updateSnippet: string,
+    instruction: string,
+    metadata?: ApplyCodeChangeMetadata,
+    preferredProvider: FastApplyProvider = FastApplyProvider.MORPH,
+): Promise<string | null> {
+    const providerAttempts = [
+        {
+            provider: preferredProvider,
+            applyFn:
+                preferredProvider === FastApplyProvider.MORPH
+                    ? applyCodeChangeWithMorph
+                    : applyCodeChangeWithRelace,
+        },
+        {
+            provider:
+```
+
+## Overview
+
+File located at `packages/ai/src/apply/client.ts` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

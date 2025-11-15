@@ -1,0 +1,50 @@
+# Documentation: unicorn-background.tsx
+
+## File Metadata
+- **Path**: `apps/web/client/src/app/_components/hero/unicorn-background.tsx`
+- **Type**: TypeScript
+- **Size**: 980 bytes
+- **Lines**: 31
+
+## Source Preview
+
+```tsx
+'use client';
+
+import { motion } from 'motion/react';
+import UnicornScene from 'unicornstudio-react/next';
+
+export function UnicornBackground() {
+    return (
+        <motion.div
+            className="absolute inset-0 z-0 h-screen w-screen"
+            style={{
+                pointerEvents: 'none',
+                willChange: 'opacity',
+                transform: 'translateZ(0)',
+            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, ease: 'easeOut', delay: 1 }}
+        >
+            <UnicornScene
+                jsonFilePath="/scenes/flow-background.json"
+                width="100%"
+                height="100%"
+                scale={1}
+                dpi={1}
+                fps={60}
+                onError={(error) => console.error('UnicornScene error:', error)}
+                onLoad={() => console.log('UnicornScene loaded successfully')}
+            />
+        </motion.div>
+    );
+}
+```
+
+## Overview
+
+File located at `apps/web/client/src/app/_components/hero/unicorn-background.tsx` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

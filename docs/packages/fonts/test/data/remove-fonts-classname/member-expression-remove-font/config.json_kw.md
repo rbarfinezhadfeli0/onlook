@@ -1,0 +1,6 @@
+# Keywords: config.json
+
+## File: packages/fonts/test/data/remove-fonts-classname/member-expression-remove-font/config.json
+
+Keywords extracted from config.json.
+

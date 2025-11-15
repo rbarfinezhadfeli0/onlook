@@ -1,0 +1,39 @@
+# Documentation: index.ts
+
+## File Metadata
+- **Path**: `packages/ai/src/tools/classes/index.ts`
+- **Type**: TypeScript
+- **Size**: 999 bytes
+- **Lines**: 20
+
+## Source Preview
+
+```ts
+export { BashEditTool } from './bash-edit';
+export { BashReadTool } from './bash-read';
+export { CheckErrorsTool } from './check-errors';
+export { FuzzyEditFileTool } from './fuzzy-edit-file';
+export { GlobTool } from './glob';
+export { GrepTool } from './grep';
+export { ListBranchesTool } from './list-branches';
+export { ListFilesTool } from './list-files';
+export { OnlookInstructionsTool } from './onlook-instructions';
+export { ReadFileTool } from './read-file';
+export { ReadStyleGuideTool } from './read-style-guide';
+export { SandboxTool } from './sandbox';
+export { ScrapeUrlTool } from './scrape-url';
+export { SearchReplaceEditTool } from './search-replace-edit';
+export { SearchReplaceMultiEditFileTool } from './search-replace-multi-edit';
+export { TerminalCommandTool } from './terminal-command';
+export { TypecheckTool } from './typecheck';
+export { UploadImageTool } from './upload-image';
+export { WebSearchTool } from './web-search';
+export { WriteFileTool } from './write-file';
+```
+
+## Overview
+
+File located at `packages/ai/src/tools/classes/index.ts` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15

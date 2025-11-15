@@ -1,0 +1,28 @@
+# Documentation: expected.tsx
+
+## File Metadata
+- **Path**: `packages/fonts/test/data/ast-manipulators/remove-font-from-tailwind-theme/single-font/expected.tsx`
+- **Type**: TypeScript
+- **Size**: 262 bytes
+- **Lines**: 8
+
+## Source Preview
+
+```tsx
+import type { Config } from 'tailwindcss';
+const config: Config = {
+  content: ['./pages/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx,mdx}', './app/**/*.{js,ts,jsx,tsx,mdx}'],
+  theme: {
+    extend: {}
+  },
+  plugins: []
+};
+export default config;
+```
+
+## Overview
+
+File located at `packages/fonts/test/data/ast-manipulators/remove-font-from-tailwind-theme/single-font/expected.tsx` in the Onlook repository.
+
+---
+**Generated**: 2025-11-15
