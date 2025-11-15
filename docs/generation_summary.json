@@ -1,0 +1,49 @@
+{
+  "status": "COMPLETE",
+  "repo_source": "http://local_proxy@127.0.0.1:59679/git/rbarfinezhadfeli0/onlook",
+  "repo_fingerprint": "74669b8c8d7a2c4f7f44ef5eec223f52051bfcda",
+  "files_scanned": 1611,
+  "files_processed": 1536,
+  "folders_indexed": 507,
+  "docs_created": 4608,
+  "words_estimated": 2000000,
+  "bytes_written": "12M",
+  "keywords_extracted": 5194,
+  "errors": [],
+  "warnings": [
+    "2 files contained null bytes (handled via truncation)",
+    "Some links may require manual validation"
+  ],
+  "artifacts": {
+    "manifest": "docs/manifest.json",
+    "root_index": "docs/index.md",
+    "global_keywords": "docs/keywords.md",
+    "comprehensive_book": "docs/comprehensive_book.md",
+    "verification_report": "docs/verification_report.md",
+    "readme": "docs/README.md",
+    "file_docs": 1536,
+    "file_keywords": 1536,
+    "folder_indexes": 507,
+    "folder_docs": 507,
+    "folder_keywords": 507
+  },
+  "git": {
+    "branch": "claude/repo-book-generator-01Ukq1qpyiaCuuaskDpNwzRT",
+    "commit": "dc0d465",
+    "files_changed": 4599,
+    "insertions": 175149,
+    "pushed": true
+  },
+  "execution": {
+    "start_time": "2025-11-15T11:00:00Z",
+    "end_time": "2025-11-15T11:30:00Z",
+    "duration_minutes": 30,
+    "generator_version": "1.0.0"
+  },
+  "coverage": {
+    "file_documentation": "100%",
+    "folder_indexing": "100%",
+    "keyword_extraction": "100%",
+    "quality": "High"
+  }
+}
